@@ -902,26 +902,28 @@ const W=[
  ["-h35oWtPpvE","Mercury","S.I.D-Sound","arr"],
  ["dc3gr3KdX7k","신시대 (新時代) — Inst arrange + mix","샤메이 COVER","arr"],
  ["KYVqzNDmVmg","My Days — 영원한 7일의 도시 OST","리얼 REAL COVER","arr"],
- ["b2AwXQT9RQk","アイドル Cover — YOASOBI","꽃핀","mix"],
  ["gBpvYApAFfQ","바이, 썸머 (Bye Summer) — 아이유","옥우","mix"],
+ ["b2AwXQT9RQk","アイドル Cover — YOASOBI","꽃핀","mix"],
  ["ZV_0KbNA7xI","Catch You Catch Me","므엥이","mix"],
  ["Sm7yde-H_oQ","PPPP — 쇼츠 커버 ✨","나츄 & 시네진","mix",1],
  ["hJxT9UZMJbM","DINOSAUR","므엥이","mix"],
+ ["966tR3Kl38A","체리팝 (チェリーポップ) — DECO*27","그리움 (Rium) COVER","mix"],
+ ["6mfZH8YhTHs","踊り子 (무희) — Vaundy","HAYU COVER","mix"],
  ["e8_qbmi6I1E","당신의 연인이 되고 싶어 (貴方の恋人になりたい) — ChoQMay","모푸","mix"],
  ["9lU2AIar_4o","호랑풍류가 — 상록수 (feat. 나래)","Team.Sorane COVER : 4人","mix"],
  ["qC34fmrcMY0","모찌송","모푸","mix"],
- ["RUQlYQBA6Xc","SUPADOPA — 실시간 생일 콘서트","아야세 테라 with 모푸, 마리엘","mix"],
- ["Wu9YG1GH8nI","장산범","민네 & 카나프 & 헤라 & 모푸","mix"],
- ["IAmUau0WjW8","모푸 - 하나 둘 셋 넷","CrimNanakusa · Dialnote","mix"],
  ["Jqln6ZQlg3A","Very Merry Christmas","화벨, 카츠키 이내, 아메미야 아코, 요나카, rotchan","mix"],
+ ["IAmUau0WjW8","모푸 - 하나 둘 셋 넷","CrimNanakusa · Dialnote","mix"],
+ ["RUQlYQBA6Xc","SUPADOPA — 실시간 생일 콘서트","아야세 테라 with 모푸, 마리엘","mix"],
  ["v1P4Z__6kdg","우나 알람","모푸","mix"],
- ["sdGyuPIBxGI","모푸 - モニタリング (Best Friend Remix) — DECO*27","MWAH!","mix",1],
- ["966tR3Kl38A","체리팝 (チェリーポップ) — DECO*27","그리움 (Rium) COVER","mix"],
- ["MqFd3ztDyrU","모푸 - おつかれSUMMER — halcali","수고했어 여름 · Shorts","mix",1],
- ["6mfZH8YhTHs","踊り子 (무희) — Vaundy","HAYU COVER","mix"],
- ["sB8_EoVRW0E","모푸 - 마카롱에 들어가는 크림이 되고 싶어🩷","マカロンに挟むクリームになりたい · 歌ってみた","mix"],
  ["dnDU1CL2_dM","당신의 연인이 되고 싶어 🍫 (貴方の恋人になりたい)","시로이 삐요 × 버찌 COVER","mix"],
+ ["sdGyuPIBxGI","모푸 - モニタリング (Best Friend Remix) — DECO*27","MWAH!","mix",1],
+ ["7QI0Ki06IXI","귀여워서 미안해 — 생일 콘서트 『마음』","라무 COVER","mix"],
+ ["Wu9YG1GH8nI","장산범","민네 & 카나프 & 헤라 & 모푸","mix"],
+ ["MqFd3ztDyrU","모푸 - おつかれSUMMER — halcali","수고했어 여름 · Shorts","mix",1],
+ ["9wjdjVPwE74","끝났다는 것은 다시 시작된다는 것을 — 생일 콘서트 『마음』","라무 COVER","mix"],
  ["ddlyawZLIQU","할로윈🎃 주문을 외울게 — M2U & CLS","마리엘 × 모푸 COVER","mix"],
+ ["sB8_EoVRW0E","모푸 - 마카롱에 들어가는 크림이 되고 싶어🩷","マカロンに挟むクリームになりたい · 歌ってみた","mix"],
 ];
 const CAT={arr:["편곡 · 리믹스","t-arr"],original:["오리지널","t-original"],mix:["보컬 믹스","t-mix"],sig:["방송용 BGM","t-sig"],intro:["인트로 · 아웃트로","t-intro"],pv:["PV · 티저","t-pv"],guide:["Guide / Vocal Direct","t-guide"],sfx:["후원 효과음","t-sfx"],remix:["Remix (개인작)","t-remix"]};
 const url=w=>w[4]?`https://www.youtube.com/shorts/${w[0]}`:`https://youtu.be/${w[0]}`;
@@ -939,7 +941,7 @@ document.getElementById("feat").innerHTML=FEAT.map(id=>{const w=W.find(x=>x[0]==
 const ME=/[?&]me=1\b/.test(location.search);
 const ALSO={"9ZdJfc-eZLM":["mix"]};
 const inCat=(w,k)=>w[3]===k||(ALSO[w[0]]||[]).includes(k);
-const ROLES={"NXyCJuJ5rpw": ["작곡", "편곡"], "ZTWxpGtdgz0": ["작곡"], "J7kKA1q07zg": ["작곡", "편곡", "작사", "에디팅", "믹싱", "마스터링"], "9ZdJfc-eZLM": ["작곡", "편곡", "보컬 믹싱", "마스터링"], "W6HPQLKkQ0Q": ["작곡"], "aH7O77x-zhs": ["작곡"], "NjD11vOkx5o": ["작곡"], "LFaaMVnw2N8": ["작곡", "편곡", "믹싱"], "vfwBE_Sxts0": ["작곡"], "1WWFxG7_7Ok": ["작곡", "편곡"], "ZUceUkp0Wr8": ["작곡", "편곡"], "MA_B7p8naS0": ["작곡"], "6QsDMyLJUKc": ["작곡", "편곡", "믹싱"], "MpL1bpdKARs": ["작곡"], "yPCPXbzU1-o": ["작곡"], "fuddLxkRwOk": ["BGM"], "5GUPStUSWhs": ["작곡", "BGM"], "J22ekUG3Qlw": ["BGM"], "NHZ1MhSmi6k": ["편곡"], "3zVP5VPqdvQ": ["편곡"], "oStPPiOYs2s": ["편곡"], "I77rrR4fwSw": ["편곡"], "tW4JpjG5oWA": ["편곡"], "MnwH162aTBs": ["MR제작", "편곡"], "qyV3J7VfoqI": ["편곡", "에디팅", "믹싱", "마스터링"], "PP813SOA878": ["편곡"], "NiXIUbSKQMk": ["편곡"], "-h35oWtPpvE": ["MR제작", "편곡"], "b2AwXQT9RQk": ["믹싱", "마스터링"], "gBpvYApAFfQ": ["에디팅", "믹싱", "마스터링"], "ZV_0KbNA7xI": ["에디팅", "믹싱", "마스터링"], "hJxT9UZMJbM": ["에디팅", "믹싱", "마스터링"], "e8_qbmi6I1E": ["에디팅", "믹싱", "마스터링"], "dc3gr3KdX7k": ["MR제작", "에디팅", "믹싱", "마스터링"], "qC34fmrcMY0": ["에디팅", "믹싱", "마스터링"], "RUQlYQBA6Xc": ["에디팅", "믹싱", "마스터링"], "Wu9YG1GH8nI": ["에디팅", "믹싱", "마스터링"], "IAmUau0WjW8": ["에디팅", "믹싱", "마스터링"], "sdGyuPIBxGI": ["믹싱"], "Jqln6ZQlg3A": ["에디팅", "믹싱", "마스터링"], "MqFd3ztDyrU": ["믹싱"], "sB8_EoVRW0E": ["에디팅", "믹싱", "마스터링"], "VxmxIsNhjt8": ["BGM"], "tbNPwBrM7Ss": ["BGM"], "bwZPktJ1ma0": ["편곡", "믹싱"], "fA2P5CzprbE": ["편곡"], "41RQ_GTN1VE": ["편곡"], "Oazsa0UUEAs": ["편곡"], "966tR3Kl38A": ["에디팅", "믹싱", "마스터링"], "dnDU1CL2_dM": ["에디팅", "믹싱", "마스터링"], "ddlyawZLIQU": ["에디팅", "믹싱", "마스터링"], "6mfZH8YhTHs": ["에디팅", "믹싱", "마스터링"], "XYK9LrlG0-k": ["화음 가이드"]};
+const ROLES={"NXyCJuJ5rpw": ["작곡", "편곡"], "ZTWxpGtdgz0": ["작곡"], "J7kKA1q07zg": ["작곡", "편곡", "작사", "에디팅", "믹싱", "마스터링"], "7QI0Ki06IXI": ["에디팅", "믹싱", "마스터링"], "9wjdjVPwE74": ["에디팅", "믹싱", "마스터링"], "9ZdJfc-eZLM": ["작곡", "편곡", "보컬 믹싱", "마스터링"], "W6HPQLKkQ0Q": ["작곡"], "aH7O77x-zhs": ["작곡"], "NjD11vOkx5o": ["작곡"], "LFaaMVnw2N8": ["작곡", "편곡", "믹싱"], "vfwBE_Sxts0": ["작곡"], "1WWFxG7_7Ok": ["작곡", "편곡"], "ZUceUkp0Wr8": ["작곡", "편곡"], "MA_B7p8naS0": ["작곡"], "6QsDMyLJUKc": ["작곡", "편곡", "믹싱"], "MpL1bpdKARs": ["작곡"], "yPCPXbzU1-o": ["작곡"], "fuddLxkRwOk": ["BGM"], "5GUPStUSWhs": ["작곡", "BGM"], "J22ekUG3Qlw": ["BGM"], "NHZ1MhSmi6k": ["편곡"], "3zVP5VPqdvQ": ["편곡"], "oStPPiOYs2s": ["편곡"], "I77rrR4fwSw": ["편곡"], "tW4JpjG5oWA": ["편곡"], "MnwH162aTBs": ["MR제작", "편곡"], "qyV3J7VfoqI": ["편곡", "에디팅", "믹싱", "마스터링"], "PP813SOA878": ["편곡"], "NiXIUbSKQMk": ["편곡"], "-h35oWtPpvE": ["MR제작", "편곡"], "b2AwXQT9RQk": ["믹싱", "마스터링"], "gBpvYApAFfQ": ["에디팅", "믹싱", "마스터링"], "ZV_0KbNA7xI": ["에디팅", "믹싱", "마스터링"], "hJxT9UZMJbM": ["에디팅", "믹싱", "마스터링"], "e8_qbmi6I1E": ["에디팅", "믹싱", "마스터링"], "dc3gr3KdX7k": ["MR제작", "에디팅", "믹싱", "마스터링"], "qC34fmrcMY0": ["에디팅", "믹싱", "마스터링"], "RUQlYQBA6Xc": ["에디팅", "믹싱", "마스터링"], "Wu9YG1GH8nI": ["에디팅", "믹싱", "마스터링"], "IAmUau0WjW8": ["에디팅", "믹싱", "마스터링"], "sdGyuPIBxGI": ["믹싱"], "Jqln6ZQlg3A": ["에디팅", "믹싱", "마스터링"], "MqFd3ztDyrU": ["믹싱"], "sB8_EoVRW0E": ["에디팅", "믹싱", "마스터링"], "VxmxIsNhjt8": ["BGM"], "tbNPwBrM7Ss": ["BGM"], "bwZPktJ1ma0": ["편곡", "믹싱"], "fA2P5CzprbE": ["편곡"], "41RQ_GTN1VE": ["편곡"], "Oazsa0UUEAs": ["편곡"], "966tR3Kl38A": ["에디팅", "믹싱", "마스터링"], "dnDU1CL2_dM": ["에디팅", "믹싱", "마스터링"], "ddlyawZLIQU": ["에디팅", "믹싱", "마스터링"], "6mfZH8YhTHs": ["에디팅", "믹싱", "마스터링"], "XYK9LrlG0-k": ["화음 가이드"]};
 let cur="all",q="",pg=1;const PER=12;
 const CATKEY={original:"Original",arr:"Arrange · Remix",sig:"Signature BGM",intro:"Intro · Outro",pv:"PV · Teaser",mix:"Vocal Mix",remix:"Personal Remix",guide:"Guide · Vocal Direct",sfx:"Donation Sound Effects"};
 const CATORD=Object.keys(CAT);
