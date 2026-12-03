@@ -158,6 +158,17 @@ section{padding-block:56px}
 .prof .tagline{word-break:keep-all;margin:8px 0 0;color:#E3F1FF;font-size:15px;font-weight:500;line-height:1.6}
 @media (max-width:720px){.prof .tagline{font-size:13.5px}}
 .direct-note{display:inline-block;word-break:keep-all;margin-top:10px!important;padding:7px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--accent-ink)!important;font-size:14px;font-weight:600}
+/* price reveal */
+.price .reveal{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease}
+.price .reveal>div{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:12px}
+.price.open .reveal{grid-template-rows:1fr}
+.price-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font:600 14px var(--body);color:var(--accent-ink);background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;transition:background .2s,color .2s}
+.price-btn:hover{background:#E3F1FF}
+.price-btn i{font-style:normal;transition:transform .25s;display:inline-block}
+.price.open .price-btn{background:transparent}
+.price.open .price-btn i{transform:rotate(180deg)}
+.pkg .pkg-price{display:none}
+@media (prefers-reduced-motion:reduce){.price .reveal,.price-btn i{transition:none}}
 /* service strip */
 .services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .svc{background:var(--surface);padding:22px;display:grid;gap:6px;align-content:start}
@@ -583,7 +594,7 @@ footer .copy{letter-spacing:.08em}
       <div class="pcat" data-pcat="orig">
         <div class="pcat-head"><h3>오리지널 · BGM<span>Original · BGM</span></h3><p>오리지널 곡부터 방송용 BGM, 인트로, PV 음악까지 새로 만드는 작업이에요.</p></div>
         <div class="price-grid c2">
-        <article class="price"><div class="top"><span class="tag t-original">ORIGINAL SONG</span></div><h3>오리지널 곡 제작</h3><p class="sub">2~4분 내외 풀사이즈 오리지널 곡</p><div class="amount">₩550,000<small>부터</small></div><ul class="opts"><li><span>풀사이즈 오리지널 곡 제작 (2~4분)</span><b>550,000</b></li><li><span>작곡이 진행된 오리지널 곡에 편곡 (상업적 라이선스 포함)</span><b>1,000,000</b></li></ul><a class="pkg-link" href="#packages">믹싱 · 마스터링까지 한 번에? <b>풀패키지 660,000 →</b></a></article>
+        <article class="price"><div class="top"><span class="tag t-original">ORIGINAL SONG</span></div><h3>오리지널 곡 제작</h3><p class="sub">2~4분 내외 풀사이즈 오리지널 곡</p><div class="amount">₩550,000<small>부터</small></div><ul class="opts"><li><span>풀사이즈 오리지널 곡 제작 (2~4분)</span><b>550,000</b></li><li><span>작곡이 진행된 오리지널 곡에 편곡 (상업적 라이선스 포함)</span><b>1,000,000</b></li></ul><a class="pkg-link" href="#packages">믹싱 · 마스터링까지 한 번에? <b>풀패키지 보기 →</b></a></article>
         <article class="price"><div class="top"><span class="tag t-sig">SIGNATURE BGM</span></div><h3>방송용 BGM</h3><p class="sub">저챗 · 대기화면 · 로딩화면용 Loop BGM</p><div class="amount">₩140,000<small>부터</small></div><ul class="opts"><li><span>1분 길이 방송용 Loop BGM</span><b>140,000</b></li><li><span>2분 길이 방송용 Loop BGM</span><b>180,000</b></li></ul></article>
         <article class="price"><div class="top"><span class="tag t-intro">INTRO · OUTRO</span></div><h3>인트로 · 아웃트로 BGM</h3><p class="sub">유튜브 인트로 · 아웃트로 (Loop) 사운드</p><div class="amount">₩50,000<small>3~7초 내외</small></div><p class="pnote">리액션 인트로, 포즈 트랜지션 등 짧은 영상용 사운드.</p></article>
         <article class="price"><div class="top"><span class="tag t-pv">PV · TEASER</span></div><h3>PV BGM</h3><p class="sub">데뷔 PV · 티저 영상용 BGM</p><div class="amount">₩90,000<small>45초 내외</small></div><p class="pnote">영상 컷 타이밍에 맞춰 작곡해요.</p></article>
@@ -1052,6 +1063,17 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")pkClose();});
 
 /* to top */
 document.getElementById("to-top").addEventListener("click",()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+/* price reveal */
+document.querySelectorAll("article.price").forEach(card=>{
+  const parts=[...card.children].filter(el=>el.matches(".amount,.opts"));
+  if(!parts.length)return;
+  const wrap=document.createElement("div");wrap.className="reveal";const inner=document.createElement("div");wrap.appendChild(inner);
+  parts[0].before(wrap);parts.forEach(p=>inner.appendChild(p));
+  const btn=document.createElement("button");btn.type="button";btn.className="price-btn";btn.setAttribute("aria-expanded","false");
+  btn.innerHTML='<span>금액 보기</span><i aria-hidden="true">▾</i>';
+  wrap.before(btn);
+  btn.addEventListener("click",()=>{const o=card.classList.toggle("open");btn.setAttribute("aria-expanded",String(o));btn.querySelector("span").textContent=o?"접기":"금액 보기";});
+});
 /* copy */
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;
  const el=document.getElementById(b.dataset.copy);const t=el.innerText;const old=b.textContent;
