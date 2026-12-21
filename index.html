@@ -523,6 +523,22 @@ footer .copy{letter-spacing:.08em}
 .to-top:hover{color:var(--accent)}
 .to-top:hover span{transform:translateY(-3px)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.btn:hover{transform:none}}
+
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hero-badges span{display:inline-block;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.3;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff}
+.hero-badges span.hot{background:#FFD95A;border-color:transparent;color:#3A2A00}
+.prof .btn.q{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+.prof .btn.q:hover{background:rgba(255,255,255,.22)}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.cgrid{grid-template-columns:repeat(2,1fr);gap:10px}.ccard .cin{padding:16px 10px}.ccard b{font-size:15.5px}.ccard small{font-size:12.5px}}
+.ccard{position:relative;display:block;min-height:120px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface);text-decoration:none;color:inherit;box-shadow:0 8px 22px -14px color-mix(in srgb,var(--accent) 45%,transparent);transition:transform .15s,border-color .15s}
+.ccard:hover{transform:translateY(-2px);border-color:var(--accent)}
+.ccard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(3px) saturate(1.1);transform:scale(1.08);opacity:.55}
+.ccard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 80%,transparent),color-mix(in srgb,var(--surface) 92%,transparent))}
+.ccard .cin{position:relative;z-index:1;padding:20px 16px;text-align:center;display:grid;gap:6px;justify-items:center}
+.ccard b{font-size:17px;font-weight:800}
+.ccard small{font-size:13.5px;color:var(--muted);font-weight:600}
+.ccard em{font-style:normal;font-size:12px;font-weight:700;color:var(--accent-ink);background:var(--sunk);border-radius:999px;padding:3px 10px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -557,12 +573,24 @@ footer .copy{letter-spacing:.08em}
           <h1 class="logo-h"><img src="images/logo-en.webp" alt="마츠토키 MatsuToki" width="1200" height="220"></h1>
           <p class="roles roles-en" aria-label="작곡 · 편곡 · 믹싱 · 마스터링">Composer <span class="r"><i class="amp">&amp;</i> Arranger</span> <span class="r"><i class="amp">&amp;</i> Mix Engineer</span></p>
           <p class="tagline">버튜버 · 스트리머 오리지널 곡 작곡 · 커버곡 편곡 · 보컬 믹싱 외주</p>
+          <div class="hero-badges"><span class="hot">★ 300건+ 외주 · 커미션</span><span>2023~ 프리랜서 사운드 크리에이터</span><span>아기쥐작업소 소속</span></div>
           <div class="btns">
             <a class="btn primary" href="#contact" data-go="contact">문의하기</a>
+            <a class="btn q" href="#pricing" data-go="pricing">💿 외주 단가</a>
+            <a class="btn q" href="#portfolio" data-go="portfolio">🎧 포트폴리오</a>
+            <a class="btn q" href="#guide" data-go="guide">📝 의뢰 가이드</a>
           </div>
           <span class="status">현재 의뢰 가능</span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head"><div><span class="eyebrow">Credits</span><h2>함께한 회사 · 아티스트</h2></div></div>
+      <p style="margin:-6px 0 18px;color:var(--muted)">여러 소속사의 버튜버 · 스트리머분들과 함께한 대표 작업이에요. 카드를 누르면 바로 들을 수 있어요!</p>
+      <div class="cgrid"><a class="ccard" href="https://youtu.be/ZTWxpGtdgz0" target="_blank" rel="noopener" data-vid="ZTWxpGtdgz0" data-ctx="credit"><img src="images/thumbs/ZTWxpGtdgz0.webp" alt="" loading="lazy"><span class="cin"><b>스콘</b><small>나나링님 · 오리지널곡 작곡</small><em>▶ 들어보기</em></span></a><a class="ccard" href="https://youtu.be/NHZ1MhSmi6k" target="_blank" rel="noopener" data-vid="NHZ1MhSmi6k" data-ctx="credit"><img src="images/thumbs/NHZ1MhSmi6k.webp" alt="" loading="lazy"><span class="cin"><b>퍼블슈가</b><small>안케님 · 커버곡 편곡 다수</small><em>▶ 들어보기</em></span></a><a class="ccard" href="https://youtu.be/3zVP5VPqdvQ" target="_blank" rel="noopener" data-vid="3zVP5VPqdvQ" data-ctx="credit"><img src="images/thumbs/3zVP5VPqdvQ.webp" alt="" loading="lazy"><span class="cin"><b>블루점프</b><small>제갈금자님 · 커버곡 편곡 다수</small><em>▶ 들어보기</em></span></a><a class="ccard" href="https://youtu.be/b2AwXQT9RQk" target="_blank" rel="noopener" data-vid="b2AwXQT9RQk" data-ctx="credit"><img src="images/thumbs/b2AwXQT9RQk.webp" alt="" loading="lazy"><span class="cin"><b>픽셀네트워크</b><small>꽃핀님 · 커버곡 믹싱 · 마스터링</small><em>▶ 들어보기</em></span></a><a class="ccard" href="https://youtu.be/wNvICXnZLGE" target="_blank" rel="noopener" data-vid="wNvICXnZLGE" data-ctx="credit"><img src="images/thumbs/wNvICXnZLGE.webp" alt="" loading="lazy"><span class="cin"><b>스타게이저</b><small>낭만숟가락님 · 유튜브 인트로 BGM</small><em>▶ 들어보기</em></span></a><a class="ccard" href="https://youtu.be/I77rrR4fwSw" target="_blank" rel="noopener" data-vid="I77rrR4fwSw" data-ctx="credit"><img src="images/thumbs/I77rrR4fwSw.webp" alt="" loading="lazy"><span class="cin"><b>엔오비 엔터테인먼트</b><small>마우쥐님 · 「늘 (EVER)」 커버곡 편곡</small><em>▶ 들어보기</em></span></a></div>
     </div>
   </section>
 
@@ -591,16 +619,6 @@ footer .copy{letter-spacing:.08em}
       <p class="pf-count mono" id="pfCount"></p>
       <div class="wgrid" id="rows"></div>
       <nav class="pager" id="pager" aria-label="페이지"></nav>
-      <div class="credits" id="credits">
-        <div class="pcat-head"><span class="eyebrow">Credits</span><h3>주요 작업 이력<span>Selected Credits</span></h3><p>공개 동의를 받은 대표 작업이에요.</p></div>
-        <ul class="credit-list">
-          <li><span class="cr-role">오리지널곡 작곡</span><b>나나링</b><small>스콘 소속</small></li>
-          <li><span class="cr-role">커버곡 편곡 다수</span><b>안케</b><small>퍼블슈가 소속</small></li>
-          <li><span class="cr-role">커버곡 편곡 다수</span><b>제갈금자</b><small>블루점프 소속</small></li>
-          <li><span class="cr-role">커버곡 믹싱 · 마스터링</span><b>꽃핀</b><small>픽셀네트워크 소속</small></li>
-          <li><span class="cr-role">유튜브 인트로 BGM</span><b>낭만숟가락</b><small>스타게이저 소속</small></li>
-        </ul>
-      </div>
       <p class="note">모든 작업물은 의뢰자분의 동의 하에 포트폴리오로 사용됩니다. 이전 노션 포트폴리오는 <a href="https://fresh-tempo-782.notion.site/MatsuToki-Portfolio-16457c6938ef806b92e9e74e59fee9fc">여기</a>에서 볼 수 있어요.</p>
     </div>
   </section>
@@ -1037,10 +1055,11 @@ function drawGrid(){if(typeof drawWave!=="function")return;const line=getCompute
 renderFilters();renderRows();
 
 /* video modal */
+const CREDIT_IDS=["ZTWxpGtdgz0", "NHZ1MhSmi6k", "3zVP5VPqdvQ", "b2AwXQT9RQk", "wNvICXnZLGE", "I77rrR4fwSw"];
 const CAN_EMBED=/(^|\.)matsutoki\.com$|netlify\.app$|^localhost$/.test(location.hostname);
 let MV={list:[],i:0};
 function mvOpen(id,ctx){
- const list=ctx==="feat"?FEAT:(window.PF_LIST||W.map(w=>w[0]));
+ const list=ctx==="feat"?FEAT:ctx==="credit"?CREDIT_IDS:(window.PF_LIST||W.map(w=>w[0]));
  MV={list,i:Math.max(0,list.indexOf(id))};mvRender();
  const m=document.getElementById("vmodal");m.hidden=false;document.body.style.overflow="hidden";
  document.getElementById("vm-close").focus();
